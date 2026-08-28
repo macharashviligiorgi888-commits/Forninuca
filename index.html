@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ნინუცა ❤️</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffd6e7, #fff0f5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #5a2038;
+    }
+
+    .page {
+        display: none;
+        width: 90%;
+        max-width: 500px;
+        background: rgba(255,255,255,0.92);
+        padding: 35px 25px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 10px 35px rgba(150, 50, 90, 0.2);
+        animation: fade 0.5s ease;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    h1 {
+        color: #e63972;
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        color: #d6336c;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    button {
+        border: none;
+        padding: 13px 25px;
+        margin: 8px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .yes {
+        background: #ff4f87;
+        color: white;
+    }
+
+    .yes:hover {
+        transform: scale(1.08);
+    }
+
+    .no {
+        background: #ddd;
+        color: #555;
+        position: relative;
+    }
+
+    .option {
+        display: block;
+        width: 85%;
+        margin: 12px auto;
+        background: #ffe1ec;
+        color: #7d2948;
+    }
+
+    .option:hover {
+        background: #ffb9d1;
+        transform: scale(1.03);
+    }
+
+    .selected {
+        background: #ff4f87 !important;
+        color: white !important;
+    }
+
+    .back {
+        background: #eee;
+        color: #555;
+        font-size: 14px;
+    }
+
+    .heart {
+        font-size: 45px;
+        animation: beat 1s infinite;
+    }
+
+    .final {
+        font-size: 20px;
+        color: #e63972;
+        font-weight: bold;
+    }
+
+    @keyframes fade {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <div class="heart">❤️</div>
+
+    <h1>ნინუცა 💕</h1>
+
+    <p>
+        ეს პატარა რაღაცა შენთვის გავაკეთე 🥹❤️
+        <br><br>
+        გავიდეთ სადმე, არ გინდა?
+    </p>
+
+    <button class="yes" onclick="nextPage(2)">კი ❤️</button>
+    <button class="no" id="noBtn">არა 😭</button>
+</div>
+
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+    <h1>მაშინ შევთანხმდით? 😌❤️</h1>
+
+    <p>სად გავიდეთ?</p>
+
+    <button class="option" onclick="choosePlace('გასეირნება 🌸')">
+        🌸 გავისეირნოთ სადმე
+    </button>
+
+    <button class="option" onclick="choosePlace('რესტორანი 🍽️')">
+        🍽️ რესტორანში წავიდეთ
+    </button>
+
+    <button class="back" onclick="nextPage(1)">← უკან</button>
+</div>
+
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+    <h1 id="placeTitle">🌸 გასეირნება</h1>
+
+    <p id="walkText">
+        კარგი არჩევანია ❤️
+        <br><br>
+        მომწერე სად გავისეირნოთ 🥰
+    </p>
+
+    <div id="restaurantOptions" style="display:none;">
+
+        <h2>რა დავლიოთ? 🥤</h2>
+
+        <button class="option" onclick="select(this)">🧃 წვენი</button>
+        <button class="option" onclick="select(this)">🍹 კოქტეილი</button>
+        <button class="option" onclick="select(this)">🥤 ლიმონათი</button>
+        <button class="option" onclick="select(this)">☕ ცხელი შოკოლადი</button>
+        <button class="option" onclick="select(this)">🫖 ჩაი</button>
+
+        <h2>რა მივირთვათ? 🍽️</h2>
+
+        <button class="option" onclick="select(this)">🍕 პიცა</button>
+        <button class="option" onclick="select(this)">🍝 პასტა</button>
+        <button class="option" onclick="select(this)">🍔 ბურგერი</button>
+        <button class="option" onclick="select(this)">🥗 სალათი</button>
+        <button class="option" onclick="select(this)">🍟 ფრი</button>
+
+    </div>
+
+    <button class="yes" onclick="nextPage(4)">შემდეგი ❤️</button>
+    <button class="back" onclick="nextPage(2)">← უკან</button>
+</div>
+
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+
+    <div class="heart">🍰</div>
+
+    <h1>ყველაზე მთავარი 😌❤️</h1>
+
+    <h2>დესერტი რა მივირთვათ?</h2>
+
+    <button class="option" onclick="select(this)">🍦 ნაყინი</button>
+    <button class="option" onclick="select(this)">🍰 ჩიზქეიქი</button>
+    <button class="option" onclick="select(this)">🍫 შოკოლადის დესერტი</button>
+    <button class="option" onclick="select(this)">🧇 ვაფლი</button>
+    <button class="option" onclick="select(this)">🥞 ბლინები</button>
+
+    <button class="yes" onclick="nextPage(5)">შემდეგი ❤️</button>
+    <button class="back" onclick="nextPage(3)">← უკან</button>
+</div>
+
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+
+    <div class="heart">⏰❤️</div>
+
+    <h1>და ბოლოს...</h1>
+
+    <h2>რომელზე გავიდეთ? 🥰</h2>
+
+    <button class="option" onclick="finish('17:00')">🕔 17:00</button>
+    <button class="option" onclick="finish('18:00')">🕕 18:00</button>
+    <button class="option" onclick="finish('19:00')">🕖 19:00</button>
+    <button class="option" onclick="finish('20:00')">🕗 20:00</button>
+
+    <p id="finalMessage" class="final"></p>
+
+</div>
+
+
+<script>
+
+function nextPage(number) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+
+    window.scrollTo(0,0);
+}
+
+
+function choosePlace(place) {
+
+    if (place === "გასეირნება 🌸") {
+
+        document.getElementById("placeTitle").innerText =
+            "🌸 გავისეირნოთ";
+
+        document.getElementById("walkText").innerHTML =
+            "კარგი არჩევანია ❤️<br><br>" +
+            "მომწერე სად გავისეირნოთ 🥰";
+
+        document.getElementById("restaurantOptions").style.display =
+            "none";
+
+    } else {
+
+        document.getElementById("placeTitle").innerText =
+            "🍽️ რესტორანი";
+
+        document.getElementById("walkText").innerHTML =
+            "კარგი არჩევანია 😌❤️";
+
+        document.getElementById("restaurantOptions").style.display =
+            "block";
+    }
+
+    nextPage(3);
+}
+
+
+function select(button) {
+
+    button.classList.toggle("selected");
+}
+
+
+function finish(time) {
+
+    document.getElementById("finalMessage").innerHTML =
+        "შეთანხმდით! ❤️<br><br>" +
+        "მაშინ " + time + "-ზე გავიდეთ 🥰<br><br>" +
+        "დანარჩენი უკვე ერთად გადავწყვიტოთ 💕";
+}
+
+
+// "არა" ღილაკის გაქცევა
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+
+    const x = Math.random() * 180 - 90;
+    const y = Math.random() * 120 - 60;
+
+    noBtn.style.transform =
+        `translate(${x}px, ${y}px)`;
+}
+
+</script>
+
+</body>
+</html>
